@@ -20,6 +20,7 @@ Read these references as needed:
 - `references/draft-and-lineup.md` — configurable pick-ban, lineup legality, phase graphs, and series rules.
 - `references/matchups-and-metagame.md` — conditional counters, synergies, patches, confidence, and provenance.
 - `references/competitive-evaluation.md` — legality, replay, leakage, balance, and context tests.
+- `references/esports-living-ecology.md` — versioned living metagames, team decision rights, career ecology, media pressure, and causal offscreen simulation.
 
 ## Lock the competitive domain
 
@@ -75,7 +76,6 @@ python -X utf8 scripts/validate_competitive.py --package <directory> --strict
 python -X utf8 scripts/validate_competitive.py --self-test
 ```
 
-Test every phase, illegal action class, duplicate restriction, role assignment, series carry-over rule, version mismatch, hidden-information view, deterministic replay, save/reload equivalence, context budget, stale evidence, and at least one deliberately corrupted ruleset.
+Test every phase, illegal action class, duplicate restriction, role assignment, series carry-over rule, version mismatch, hidden-information view, deterministic replay from initial state, save/reload equivalence, context budget, stale evidence, retrieval false/true cases where lorebooks are used, and at least one deliberately corrupted ruleset.
 
 Report the exact ruleset and evidence date. Never claim official or current correctness without authoritative sources for the named competition and version.
-
