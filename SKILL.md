@@ -20,6 +20,9 @@ Read these references as needed:
 - `references/draft-and-lineup.md` — configurable pick-ban, lineup legality, phase graphs, and series rules.
 - `references/matchups-and-metagame.md` — conditional counters, synergies, patches, confidence, and provenance.
 - `references/competitive-evaluation.md` — legality, replay, leakage, balance, and context tests.
+- `references/competitive-anti-patterns-and-donts.md` — hard domain-specific DON’Ts for rules, matchups, rosters, alias retrieval, hidden information, career simulation, and validation. **Read this whenever creating or changing competition rules, player/team aliases, roster context, matchup evidence, or public/private competitive views.**
+
+Generic anti-patterns in `$build-persistent-sandbox/references/anti-patterns-and-donts.md` also apply.
 
 ## Lock the competitive domain
 
@@ -66,6 +69,8 @@ During a draft, load the current ruleset, current phase, available pool, committ
 
 Public commentary must not expose hidden preparation, private confidence, unrevealed selections, or GM-only simulation parameters. After a match or ruleset change, unload obsolete phase material and retain a compact event record.
 
+Apply `references/competitive-anti-patterns-and-donts.md` to handles, team abbreviations, role labels, patch aliases, and roster retrieval. Generic role words or short aliases must not accidentally load unrelated actor/team dossiers, and historical mentions must not imply current roster membership or availability.
+
 ## Validate
 
 Run the generic validator and:
@@ -76,6 +81,8 @@ python -X utf8 scripts/validate_competitive.py --self-test
 ```
 
 Test every phase, illegal action class, duplicate restriction, role assignment, series carry-over rule, version mismatch, hidden-information view, deterministic replay, save/reload equivalence, context budget, stale evidence, and at least one deliberately corrupted ruleset.
+
+Also run negative retrieval/alias fixtures from `references/competitive-anti-patterns-and-donts.md`.
 
 Report the exact ruleset and evidence date. Never claim official or current correctness without authoritative sources for the named competition and version.
 
